@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول - ClinicOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <!-- general.css لازم يتحمّل الأول لأنه فيه كل المتغيرات -->
+  <link rel="stylesheet" href="./css/general.css">
+  <link rel="stylesheet" href="./css/login.css">
+</head>
+
+<body>
+  <div id="app">
+    <div class="auth-wrap" id="authWrap">
+      <div class="auth-left" id="leftPanel">
+        <div>
+          <div class="brand-logo">
+            <div class="logo-icon">
+              <i class="ti ti-stethoscope" aria-hidden="true"></i>
+            </div>
+            <div>
+              <div class="brand-name">كلينيك OS</div>
+              <div class="brand-sub" id="brandSub">منصة إدارة العيادات</div>
+            </div>
+          </div>
+          <div class="left-headline" id="leftHeadline">أدِر عيادتك بذكاء،<br>وليس بجهد أكثر.</div>
+          <div class="left-sub" id="leftSub">منصة متكاملة لإدارة العيادات والمراكز الطبية في مصر ودول الخليج العربي.
+          </div>
+          <div class="feature-list" id="featureList">
+            <div class="feature-item">
+              <div class="feature-dot"></div><span>إدارة متعددة الفروع</span>
+            </div>
+            <div class="feature-item">
+              <div class="feature-dot"></div><span>جدولة المواعيد الذكية</span>
+            </div>
+            <div class="feature-item">
+              <div class="feature-dot"></div><span>سجلات المرضى والتاريخ الطبي</span>
+            </div>
+            <div class="feature-item">
+              <div class="feature-dot"></div><span>لوحة مالية وإصدار الفواتير</span>
+            </div>
+            <div class="feature-item">
+              <div class="feature-dot"></div><span>تذكيرات واتساب ورسائل SMS</span>
+            </div>
+          </div>
+        </div>
+        <div class="left-footer" id="leftFooter">© 2026 كلينيك OS · جميع الحقوق محفوظة</div>
+      </div>
+
+      <div class="auth-right">
+        <div class="lang-toggle">
+          <button class="lang-btn active" id="btnAr" onclick="setLang('ar')">عربي</button>
+          <button class="lang-btn" id="btnEn" onclick="setLang('en')">EN</button>
+        </div>
+
+        <div class="right-header">
+          <div class="right-title" id="rightTitle">مرحباً بعودتك</div>
+          <div class="right-sub" id="rightSub">سجّل دخولك إلى لوحة تحكم العيادة</div>
+        </div>
+
+        <div class="divider" style="margin-top:0;">
+          <div class="divider-line"></div>
+          <div class="divider-text" id="dividerText">اختر مساحة عمل عيادتك</div>
+          <div class="divider-line"></div>
+        </div>
+
+        <div class="clinic-selector">
+          <div class="clinic-avatar"><i class="ti ti-building-hospital" aria-hidden="true"></i></div>
+          <div>
+            <div class="clinic-name" id="clinicName">مركز النور الطبي</div>
+            <div class="clinic-id">Workspace ID: ANC-2041</div>
+          </div>
+          <i class="ti ti-chevron-down clinic-arrow" aria-hidden="true"></i>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" id="labelEmail">البريد الإلكتروني</label>
+            <div class="form-input-wrap">
+              <i class="ti ti-mail input-icon" id="iconEmail" aria-hidden="true"></i>
+              <input class="form-input" id="inputEmail" type="email" placeholder="doctor@clinic.com" required />
+            </div>
+            <span class="field-error" id="errEmail"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" id="labelPass">كلمة المرور</label>
+            <div class="form-input-wrap">
+              <i class="ti ti-lock input-icon" id="iconPass" aria-hidden="true"></i>
+              <input class="form-input" id="inputPass" type="password" placeholder="••••••••" required />
+              <i class="ti ti-eye toggle-pass-icon" id="togglePass" aria-hidden="true"></i>
+            </div>
+            <span class="field-error" id="errPass"></span>
+          </div>
+
+          <div class="form-row">
+            <label class="remember">
+              <input type="checkbox" checked /> <span id="rememberText">تذكّرني</span>
+            </label>
+            <a class="forgot" href="./forgot-password.html" id="forgotText">نسيت كلمة المرور؟</a>
+          </div>
+
+          <button type="submit" class="btn-primary" id="btnLogin">
+            <span id="btnLoginText">الدخول إلى لوحة التحكم</span>
+          </button>
+        </form>
+
+        <div style="text-align:center;">
+          <div class="badge-secure">
+            <i class="ti ti-shield-check" aria-hidden="true"></i>
+            <span id="secureText">تشفير SSL 256-bit · متوافق مع معايير HIPAA</span>
+          </div>
+        </div>
+
+        <div class="right-footer">
+          <span id="footerText">ليس لديك حساب؟</span> <a id="footerLink" href="./register.html">ابدأ تجربتك المجانية
+            ←</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/login.js"></script>
+</body>
+
+</html>

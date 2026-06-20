@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب - ClinicOS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+    <!-- general.css لازم يتحمّل الأول لأنه فيه كل المتغيرات -->
+    <link rel="stylesheet" href="./css/general.css">
+    <link rel="stylesheet" href="./css/login.css">
+</head>
+
+<body>
+    <div id="app">
+        <div class="auth-wrap" id="authWrap">
+
+            <!-- Left brand panel -->
+            <div class="auth-left" id="leftPanel">
+                <div>
+                    <div class="brand-logo">
+                        <div class="logo-icon">
+                            <i class="ti ti-stethoscope" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <div class="brand-name">كلينيك OS</div>
+                            <div class="brand-sub" id="brandSub">منصة إدارة العيادات</div>
+                        </div>
+                    </div>
+
+                    <div class="left-headline" id="leftHeadline">ابدأ رحلتك مع<br>إدارة عيادة احترافية</div>
+                    <div class="left-sub" id="leftSub">انضم لمئات العيادات في مصر ودول الخليج اللي بتدير أعمالها بكفاءة
+                        أكبر.</div>
+
+                    <div class="steps-list" id="stepsList">
+                        <div class="step-item active">
+                            <div class="step-circle">1</div>
+                            <div class="step-text">
+                                <div class="step-title">بيانات الحساب</div>
+                                <div class="step-desc">معلوماتك الأساسية</div>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-circle">2</div>
+                            <div class="step-text">
+                                <div class="step-title">بيانات العيادة</div>
+                                <div class="step-desc">اسم العيادة والتخصص</div>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-circle">3</div>
+                            <div class="step-text">
+                                <div class="step-title">تأكيد البريد</div>
+                                <div class="step-desc">كود التحقق</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="left-footer" id="leftFooter">© 2026 كلينيك OS · جميع الحقوق محفوظة</div>
+            </div>
+
+            <!-- Right form panel -->
+            <div class="auth-right">
+                <div class="lang-toggle">
+                    <button class="lang-btn active" id="btnAr" onclick="setLang('ar')">عربي</button>
+                    <button class="lang-btn" id="btnEn" onclick="setLang('en')">EN</button>
+                </div>
+
+                <div class="right-header">
+                    <div class="right-title" id="rightTitle">إنشاء حساب جديد</div>
+                    <div class="right-sub" id="rightSub">أدخل بياناتك للبدء في تجربتك المجانية لمدة 14 يوم</div>
+                </div>
+
+                <form id="registerForm" novalidate>
+
+                    <div class="form-row-split">
+                        <div class="form-group">
+                            <label class="form-label" id="labelFirstName">الاسم الأول</label>
+                            <div class="form-input-wrap">
+                                <i class="ti ti-user input-icon" aria-hidden="true"></i>
+                                <input class="form-input" id="inputFirstName" type="text" placeholder="أحمد" required />
+                            </div>
+                            <span class="field-error" id="errFirstName"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" id="labelLastName">الاسم الأخير</label>
+                            <div class="form-input-wrap">
+                                <i class="ti ti-user input-icon" aria-hidden="true"></i>
+                                <input class="form-input" id="inputLastName" type="text" placeholder="السيد" required />
+                            </div>
+                            <span class="field-error" id="errLastName"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" id="labelEmail">البريد الإلكتروني</label>
+                        <div class="form-input-wrap">
+                            <i class="ti ti-mail input-icon" aria-hidden="true"></i>
+                            <input class="form-input" id="inputEmail" type="email" placeholder="doctor@clinic.com"
+                                required />
+                        </div>
+                        <span class="field-error" id="errEmail"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" id="labelPhone">رقم الهاتف</label>
+                        <div class="form-input-wrap phone-wrap">
+                            <select class="country-select" id="countrySelect">
+                                <option value="+20" selected>🇪🇬 +20</option>
+                                <option value="+966">🇸🇦 +966</option>
+                                <option value="+971">🇦🇪 +971</option>
+                                <option value="+965">🇰🇼 +965</option>
+                                <option value="+974">🇶🇦 +974</option>
+                                <option value="+973">🇧🇭 +973</option>
+                                <option value="+968">🇴🇲 +968</option>
+                            </select>
+                            <input class="form-input phone-input" id="inputPhone" type="tel" placeholder="1xxxxxxxxx"
+                                required />
+                        </div>
+                        <span class="field-error" id="errPhone"></span>
+                    </div>
+
+                    <div class="form-row-split">
+                        <div class="form-group">
+                            <label class="form-label" id="labelPassword">كلمة المرور</label>
+                            <div class="form-input-wrap">
+                                <i class="ti ti-lock input-icon" aria-hidden="true"></i>
+                                <input class="form-input" id="inputPassword" type="password" placeholder="••••••••"
+                                    required />
+                                <i class="ti ti-eye toggle-pass-icon" id="togglePass1" aria-hidden="true"></i>
+                            </div>
+                            <span class="field-error" id="errPassword"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" id="labelConfirm">تأكيد كلمة المرور</label>
+                            <div class="form-input-wrap">
+                                <i class="ti ti-lock input-icon" aria-hidden="true"></i>
+                                <input class="form-input" id="inputConfirm" type="password" placeholder="••••••••"
+                                    required />
+                                <i class="ti ti-eye toggle-pass-icon" id="togglePass2" aria-hidden="true"></i>
+                            </div>
+                            <span class="field-error" id="errConfirm"></span>
+                        </div>
+                    </div>
+
+                    <div class="password-strength" id="strengthWrap" style="display:none;">
+                        <div class="strength-bars">
+                            <div class="strength-bar" id="bar1"></div>
+                            <div class="strength-bar" id="bar2"></div>
+                            <div class="strength-bar" id="bar3"></div>
+                            <div class="strength-bar" id="bar4"></div>
+                        </div>
+                        <span class="strength-text" id="strengthText"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" id="labelClinicType">نوع المنشأة</label>
+                        <div class="clinic-type-grid" id="clinicTypeGrid">
+                            <label class="clinic-type-card">
+                                <input type="radio" name="clinicType" value="solo" checked />
+                                <i class="ti ti-user-square-rounded" aria-hidden="true"></i>
+                                <span id="typeSolo">عيادة فردية</span>
+                            </label>
+                            <label class="clinic-type-card">
+                                <input type="radio" name="clinicType" value="multi" />
+                                <i class="ti ti-building-hospital" aria-hidden="true"></i>
+                                <span id="typeMulti">مركز / فروع متعددة</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <label class="terms-row">
+                        <input type="checkbox" id="agreeTerms" required />
+                        <span id="termsText">أوافق على <a href="#">الشروط والأحكام</a> و<a href="#">سياسة
+                                الخصوصية</a></span>
+                    </label>
+                    <span class="field-error" id="errTerms"></span>
+
+                    <button type="submit" class="btn-primary" id="btnRegister">
+                        <span id="btnRegisterText">إنشاء الحساب</span>
+                        <i class="ti ti-arrow-left" id="btnArrow" aria-hidden="true"></i>
+                    </button>
+
+                </form>
+
+                <div class="divider">
+                    <div class="divider-line"></div>
+                    <div class="divider-text" id="dividerText">أو سجّل عبر</div>
+                    <div class="divider-line"></div>
+                </div>
+
+                <button class="btn-social" id="btnGoogle">
+                    <i class="ti ti-brand-google" aria-hidden="true"></i>
+                    <span id="googleText">التسجيل عبر Google</span>
+                </button>
+
+                <div class="right-footer">
+                    <span id="footerText">لديك حساب بالفعل؟</span> <a id="footerLink" href="./login.html">سجّل الدخول
+                        ←</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/register.js"></script>
+</body>
+
+</html>

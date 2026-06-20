@@ -1,0 +1,382 @@
+/* ============================================
+   ClinicOS — GENERAL (Design Tokens + Base/Reset)
+   هذا الملف يحتوي على كل المتغيرات المشتركة
+   ويُستدعى في كل صفحات المشروع قبل أي CSS تاني
+   ============================================ */
+
+:root {
+    /* ===== Brand Colors ===== */
+    --color-navy: #0B2447;
+    --color-navy-light: #13325E;
+    --color-teal: #19A7CE;
+    --color-teal-light: #8DBDCC;
+
+    /* ===== Status Colors ===== */
+    --color-mint-bg: #E1F5EE;
+    --color-mint-text: #0F6E56;
+    --color-danger: #D9483F;
+    --color-danger-bg: #FCEAE9;
+    --color-success: #1FA97C;
+    --color-warning: #E0A526;
+
+    /* ===== Surface Colors ===== */
+    --color-bg-primary: #FFFFFF;
+    --color-bg-secondary: #F6F8FA;
+    --color-text-primary: #14213D;
+    --color-text-secondary: #6B7785;
+    --color-border: #E4E8ED;
+    --color-border-strong: #D2D8E0;
+
+    /* ===== Radius ===== */
+    --radius-md: 10px;
+    --radius-lg: 16px;
+
+    /* ===== Fonts ===== */
+    --font-ar: 'Tajawal', sans-serif;
+    --font-en: 'Inter', sans-serif;
+
+    /* ===== Shadows ===== */
+    --shadow-card: 0 4px 24px rgba(11, 36, 71, 0.06);
+}
+
+/* ===== Reset ===== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--color-bg-secondary);
+    font-family: var(--font-ar);
+    color: var(--color-text-primary);
+    padding: 32px 16px;
+}
+
+a {
+    color: var(--color-teal);
+    text-decoration: none;
+}
+
+/* ===== Shared layout helpers used across auth pages ===== */
+#app {
+    width: 100%;
+    margin: 0 auto;
+}
+
+.auth-wrap {
+    display: flex;
+    min-height: 600px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
+    background: var(--color-bg-primary);
+}
+
+/* ===== Left brand panel (shared between login/register) ===== */
+.auth-left {
+    flex: 1;
+    background: linear-gradient(160deg, var(--color-navy) 0%, var(--color-navy-light) 100%);
+    padding: 48px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 44px;
+}
+
+.logo-icon {
+    width: 38px;
+    height: 38px;
+    background: var(--color-teal);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.logo-icon i {
+    color: #fff;
+    font-size: 18px;
+}
+
+.brand-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.brand-sub {
+    font-size: 12px;
+    color: var(--color-teal-light);
+    margin-top: 1px;
+}
+
+.left-headline {
+    color: #fff;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+.left-sub {
+    color: var(--color-teal-light);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.left-footer {
+    color: #4A7A91;
+    font-size: 12px;
+}
+
+/* ===== Right panel shared form elements ===== */
+.auth-right {
+    flex: 1.15;
+    padding: 48px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.lang-toggle {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 22px;
+    justify-content: flex-end;
+}
+
+.lang-btn {
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--color-border-strong);
+    background: transparent;
+    cursor: pointer;
+    color: var(--color-text-secondary);
+    transition: all 0.15s;
+}
+
+.lang-btn.active {
+    background: var(--color-teal);
+    color: #fff;
+    border-color: var(--color-teal);
+}
+
+.right-header {
+    margin-bottom: 24px;
+}
+
+.right-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: 5px;
+}
+
+.right-sub {
+    font-size: 13.5px;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-label {
+    display: block;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.form-input-wrap {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    color: var(--color-text-secondary);
+    font-size: 16px;
+    pointer-events: none;
+}
+
+.form-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 38px 10px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-input:focus {
+    border-color: var(--color-teal);
+    box-shadow: 0 0 0 3px rgba(25, 167, 206, 0.14);
+    background: #fff;
+}
+
+.form-input.input-error {
+    border-color: var(--color-danger);
+}
+
+.form-input.input-error:focus {
+    box-shadow: 0 0 0 3px rgba(217, 72, 63, 0.12);
+}
+
+.field-error {
+    display: block;
+    font-size: 12px;
+    color: var(--color-danger);
+    margin-top: 4px;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.15s, transform 0.15s;
+}
+
+.field-error.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toggle-pass-icon {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    color: var(--color-text-secondary);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.divider-line {
+    flex: 1;
+    height: 1px;
+    background: var(--color-border);
+}
+
+.divider-text {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 11px;
+    border-radius: var(--radius-md);
+    background: var(--color-navy);
+    border: none;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primary:hover {
+    background: var(--color-teal);
+}
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-social {
+    width: 100%;
+    padding: 10px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border-strong);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s;
+}
+
+.btn-social:hover {
+    background: var(--color-bg-secondary);
+}
+
+.btn-social i {
+    font-size: 17px;
+}
+
+.right-footer {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+}
+
+.right-footer a {
+    font-weight: 500;
+}
+
+.badge-secure {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--color-mint-text);
+    background: var(--color-mint-bg);
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-top: 12px;
+}
+
+.badge-secure i {
+    font-size: 13px;
+}
+
+/* ===== Responsive (shared) ===== */
+@media (max-width: 860px) {
+    .auth-wrap {
+        flex-direction: column;
+        min-height: auto;
+    }
+
+    .auth-left {
+        padding: 32px 24px;
+    }
+
+    .auth-right {
+        padding: 32px 24px;
+    }
+}

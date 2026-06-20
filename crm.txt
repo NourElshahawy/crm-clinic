@@ -1,0 +1,964 @@
+# ClinicFlow AI
+
+## Complete Product Requirements Document (PRD)
+
+# 1. Project Overview
+
+**Project Name:** ClinicFlow AI
+
+**Type:** SaaS (Software as a Service)
+
+**Target Market:** Egypt → GCC (Saudi Arabia, UAE, Kuwait, Qatar)
+
+**Industry:** Healthcare Management
+
+ClinicFlow AI is a cloud-based clinic management platform designed for dentists and small-to-medium clinics to digitize operations, automate appointments, manage patients, track finances, and improve clinic productivity from a single dashboard.
+
+The platform should support multi-clinic, multi-branch, and multi-doctor environments while remaining simple enough for solo practitioners.
+
+---
+
+# 2. Problem Statement
+
+Most clinics still depend on:
+
+* Paper patient files
+* Excel sheets
+* WhatsApp messages
+* Manual invoices
+* Notebook appointment schedules
+
+Common problems include:
+
+* Missed appointments
+* Lost patient history
+* No financial analytics
+* Poor branch management
+* No automated reminders
+* Difficult staff management
+* No centralized dashboard
+
+The platform solves all these problems through one centralized SaaS solution.
+
+---
+
+# 3. Target Audience
+
+Primary:
+
+* Dentists
+* Dental clinics
+* Cosmetic clinics
+* Dermatology clinics
+* Orthodontic centers
+
+Secondary:
+
+* Medical centers
+* Multi-specialty clinics
+* Small hospitals
+
+Future:
+
+* Veterinary clinics
+* Physiotherapy centers
+
+---
+
+# 4. Business Model
+
+Subscription SaaS
+
+Plans:
+
+Starter
+
+* 1 Doctor
+* 1 Branch
+* 500 Patients
+* Basic Reports
+
+Professional
+
+* Unlimited Patients
+* Multiple Doctors
+* Financial Reports
+* Staff Management
+* WhatsApp Integration
+
+Enterprise
+
+* Unlimited Branches
+* Unlimited Doctors
+* API Access
+* AI Features
+* Advanced Analytics
+* Priority Support
+
+Optional Add-ons:
+
+* WhatsApp API
+* SMS Gateway
+* AI Assistant
+* Online Booking
+* Insurance Module
+
+---
+
+# 5. User Roles
+
+## Super Admin
+
+Platform owner.
+
+Can:
+
+* Manage subscriptions
+* View all tenants
+* Suspend accounts
+* Billing
+* Analytics
+
+---
+
+## Clinic Owner
+
+Can:
+
+* Manage clinic
+* Add branches
+* Add doctors
+* View finances
+* View reports
+* Manage staff
+
+---
+
+## Branch Manager
+
+Can:
+
+* Manage branch
+* View appointments
+* Manage staff
+
+---
+
+## Doctor
+
+Can:
+
+* View appointments
+* View patients
+* Add diagnosis
+* Add prescriptions
+* Upload x-rays
+* Upload analysis
+* Add notes
+
+Only sees own patients.
+
+---
+
+## Receptionist
+
+Can:
+
+* Register patients
+* Create appointments
+* Print invoices
+* Check payments
+
+Cannot access reports.
+
+---
+
+## Nurse
+
+Can:
+
+* Update patient status
+* Upload vitals
+* Upload documents
+
+---
+
+## Accountant
+
+Can:
+
+* Expenses
+* Income
+* Payroll
+* Financial reports
+
+---
+
+# 6. Complete User Journey
+
+Owner creates account
+
+↓
+
+Chooses subscription
+
+↓
+
+Creates clinic
+
+↓
+
+Creates branches
+
+↓
+
+Adds doctors
+
+↓
+
+Adds staff
+
+↓
+
+Receptionist registers patient
+
+↓
+
+Patient gets appointment
+
+↓
+
+Automatic WhatsApp reminder
+
+↓
+
+Patient arrives
+
+↓
+
+Doctor opens patient profile
+
+↓
+
+Doctor records diagnosis
+
+↓
+
+Doctor uploads x-ray
+
+↓
+
+Doctor creates prescription
+
+↓
+
+Reception prints invoice
+
+↓
+
+Payment recorded
+
+↓
+
+Dashboard updates revenue
+
+↓
+
+Reports generated
+
+---
+
+# 7. MVP Features
+
+Authentication
+
+Clinic Management
+
+Branch Management
+
+Doctor Management
+
+Patient Management
+
+Appointment Scheduling
+
+Calendar View
+
+Medical History
+
+Prescriptions
+
+X-ray Upload
+
+Lab Results Upload
+
+Invoice Generation
+
+PDF Export
+
+Revenue Dashboard
+
+Expense Tracking
+
+Role Permissions
+
+Reports
+
+Search
+
+Notifications
+
+WhatsApp Reminder
+
+Mobile Responsive
+
+---
+
+# 8. Future Features
+
+AI Diagnosis Assistant
+
+Voice Notes
+
+Voice to Text
+
+Online Booking
+
+Patient Mobile App
+
+Telemedicine
+
+Insurance Integration
+
+Laboratory API
+
+Pharmacy API
+
+AI Revenue Forecast
+
+AI Appointment Optimization
+
+QR Patient Card
+
+Face Recognition Check-in
+
+Online Payment
+
+Multi-language
+
+Dark Mode
+
+EMR Export
+
+Data Analytics
+
+Inventory
+
+CRM
+
+Marketing Automation
+
+Email Campaigns
+
+Referral Program
+
+Loyalty Program
+
+---
+
+# 9. Dashboard Pages
+
+Login
+
+Register
+
+Forgot Password
+
+Subscription
+
+Choose Branch
+
+Dashboard
+
+Appointments
+
+Calendar
+
+Patients
+
+Patient Details
+
+Doctors
+
+Branches
+
+Employees
+
+Invoices
+
+Payments
+
+Expenses
+
+Payroll
+
+Reports
+
+Medical Records
+
+Prescriptions
+
+Files
+
+Settings
+
+Notifications
+
+Profile
+
+Billing
+
+Subscription
+
+Support
+
+Audit Logs
+
+---
+
+# 10. Landing Page Sections
+
+Hero
+
+CTA
+
+Features
+
+Screenshots
+
+Benefits
+
+Statistics
+
+How It Works
+
+Pricing
+
+Testimonials
+
+FAQ
+
+Blog
+
+Contact
+
+Footer
+
+---
+
+# 11. Authentication Flow
+
+Register
+
+↓
+
+Email Verification
+
+↓
+
+Subscription Selection
+
+↓
+
+Clinic Creation
+
+↓
+
+Create Branch
+
+↓
+
+Create Admin
+
+↓
+
+Dashboard
+
+Login
+
+↓
+
+JWT Authentication
+
+↓
+
+Role Check
+
+↓
+
+Branch Selection
+
+↓
+
+Dashboard
+
+Use:
+
+* Access Token
+* Refresh Token
+
+RBAC permissions
+
+---
+
+# 12. Database Schema
+
+Users
+
+* id
+* clinicId
+* branchId
+* role
+* name
+* email
+* password
+* phone
+
+Clinics
+
+* id
+* name
+* ownerId
+
+Branches
+
+* id
+* clinicId
+* name
+* address
+
+Doctors
+
+* id
+* userId
+* specialization
+
+Patients
+
+* id
+* clinicId
+* name
+* phone
+* birthDate
+* gender
+* address
+* allergies
+* diseases
+* surgeries
+
+Appointments
+
+* id
+* patientId
+* doctorId
+* branchId
+* date
+* status
+
+MedicalRecords
+
+* id
+* patientId
+* doctorId
+* diagnosis
+* treatment
+
+Prescriptions
+
+* id
+* patientId
+* doctorId
+
+Files
+
+* id
+* patientId
+* type
+* url
+
+Invoices
+
+* id
+* patientId
+* amount
+* status
+
+Expenses
+
+* id
+* clinicId
+* type
+* amount
+
+Payroll
+
+* id
+* employeeId
+* salary
+
+Notifications
+
+* id
+* userId
+* type
+* message
+
+Subscriptions
+
+* id
+* clinicId
+* plan
+* status
+
+AuditLogs
+
+* id
+* userId
+* action
+
+---
+
+# 13. REST API Endpoints
+
+Auth
+
+POST /register
+
+POST /login
+
+POST /refresh
+
+POST /logout
+
+Patients
+
+GET /patients
+
+POST /patients
+
+PUT /patients/:id
+
+DELETE /patients/:id
+
+Appointments
+
+GET /appointments
+
+POST /appointments
+
+PUT /appointments/:id
+
+DELETE /appointments/:id
+
+Doctors
+
+GET /doctors
+
+POST /doctors
+
+Branches
+
+GET /branches
+
+POST /branches
+
+Invoices
+
+GET /invoices
+
+POST /invoice
+
+Expenses
+
+GET /expenses
+
+POST /expenses
+
+Reports
+
+GET /reports/revenue
+
+GET /reports/expenses
+
+GET /reports/doctors
+
+Notifications
+
+POST /notifications/send
+
+Settings
+
+PUT /settings
+
+---
+
+# 14. Recommended Tech Stack
+
+Frontend
+
+* React.js
+* BS,css3
+* Shadcn UI
+* React Query
+* Zustand
+
+
+Backend
+Laravel 12
+PHP 8.4
+Laravel Sanctum
+Spatie Permission
+Laravel Queue
+Laravel Scheduler
+Database
+MySQL
+Authentication
+
+* JWT
+* Refresh Token
+
+Storage
+
+* S3 Compatible Storage
+
+Realtime
+
+* Socket.IO
+
+PDF
+
+* PDFKit
+
+Notifications
+
+* WhatsApp API
+* SMS Gateway
+
+Deployment
+
+* Docker
+* Nginx
+* VPS
+* AWS
+* DigitalOcean
+
+---
+
+# 15. UI/UX Recommendations
+
+Clean medical design
+
+Rounded cards
+
+Soft shadows
+
+Green + White + Blue palette
+
+Large typography
+
+Responsive
+
+Fast loading
+
+Sidebar navigation
+
+Top analytics cards
+
+Calendar scheduling
+
+Modern tables
+
+Dark mode support
+
+Minimal clicks
+
+Accessibility support
+
+---
+
+# 16. Suggested Folder Structure
+
+frontend/
+
+app/
+
+components/
+
+layouts/
+
+pages/
+
+hooks/
+
+services/
+
+store/
+
+types/
+
+utils/
+
+styles/
+
+backend/
+
+src/
+
+controllers/
+
+routes/
+
+middlewares/
+
+services/
+
+repositories/
+
+prisma/
+
+validators/
+
+utils/
+
+config/
+
+uploads/
+
+---
+
+# 17. Development Roadmap
+
+Phase 1
+
+Authentication
+
+RBAC
+
+Dashboard
+
+Patients
+
+Doctors
+
+Appointments
+
+Phase 2
+
+Invoices
+
+Expenses
+
+Reports
+
+Notifications
+
+Files
+
+Phase 3
+
+Branches
+
+Subscriptions
+
+Billing
+
+Staff
+
+Payroll
+
+Phase 4
+
+WhatsApp
+
+SMS
+
+AI
+
+Analytics
+
+Mobile Optimization
+
+Phase 5
+
+Patient App
+
+Telemedicine
+
+Marketplace
+
+Insurance
+
+Inventory
+
+CRM
+
+---
+
+# 18. Monetization Plan
+
+Monthly Subscription
+
+Annual Subscription
+
+Extra Branch Fee
+
+Extra Doctor Fee
+
+Extra Storage
+
+WhatsApp Credits
+
+SMS Credits
+
+AI Credits
+
+Premium Reports
+
+Online Booking Fee
+
+White Label
+
+API Access
+
+Marketplace Commission
+
+Enterprise Licensing
+
+Expected Pricing
+
+Egypt
+
+Starter:
+300 EGP/month
+
+Professional:
+700 EGP/month
+
+Business:
+1500 EGP/month
+
+Saudi Arabia
+
+Starter:
+99 SAR/month
+
+Professional:
+249 SAR/month
+
+Business:
+499 SAR/month
+
+Enterprise:
+Custom Pricing
+
+The architecture should be multi-tenant, scalable, API-first, mobile-friendly, secure, and capable of serving thousands of clinics across the MENA region with high availability.

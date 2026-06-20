@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم - ClinicOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <!-- general.css لازم يتحمّل الأول لأنه فيه كل المتغيرات -->
+  <link rel="stylesheet" href="./css/general.css">
+  <link rel="stylesheet" href="./css/main.css">
+</head>
+<body class="dashboard-body">
+
+  <div class="dash-shell" id="dashShell">
+
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-logo">
+          <div class="logo-icon"><i class="ti ti-stethoscope" aria-hidden="true"></i></div>
+          <div class="brand-text">
+            <div class="brand-name">كلينيك OS</div>
+            <div class="brand-sub" id="sbClinicName">مركز النور الطبي</div>
+          </div>
+        </div>
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="toggle sidebar">
+          <i class="ti ti-layout-sidebar-left-collapse" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label" id="navLabelMain">الرئيسية</div>
+        <a class="nav-item active" href="#">
+          <i class="ti ti-layout-dashboard" aria-hidden="true"></i>
+          <span id="navDashboard">لوحة التحكم</span>
+        </a>
+        <a class="nav-item" href="#">
+          <i class="ti ti-calendar-event" aria-hidden="true"></i>
+          <span id="navAppointments">المواعيد</span>
+          <span class="nav-badge">12</span>
+        </a>
+        <a class="nav-item" href="#">
+          <i class="ti ti-users" aria-hidden="true"></i>
+          <span id="navPatients">المرضى</span>
+        </a>
+        <a class="nav-item" href="#">
+          <i class="ti ti-stethoscope" aria-hidden="true"></i>
+          <span id="navDoctors">الأطباء</span>
+        </a>
+
+        <div class="nav-section-label" id="navLabelManage">الإدارة</div>
+        <a class="nav-item" href="#">
+          <i class="ti ti-building-hospital" aria-hidden="true"></i>
+          <span id="navBranches">الفروع</span>
+        </a>
+        <a class="nav-item" href="#">
+          <i class="ti ti-id-badge-2" aria-hidden="true"></i>
+          <span id="navStaff">الموظفون</span>
+        </a>
+        <a class="nav-item" href="#">
+          <i class="ti ti-file-invoice" aria-hidden="true"></i>
+          <span id="navInvoices">الفواتير</span>
+        </a>
+        <a class="nav-item" href="#">
+          <i class="ti ti-report-money" aria-hidden="true"></i>
+          <span id="navFinance">المالية</span>
+        </a>
+        <a class="nav-item" href="#">
+          <i class="ti ti-chart-bar" aria-hidden="true"></i>
+          <span id="navReports">التقارير</span>
+        </a>
+
+        <div class="nav-section-label" id="navLabelSystem">النظام</div>
+        <a class="nav-item" href="#">
+          <i class="ti ti-bell" aria-hidden="true"></i>
+          <span id="navNotifications">الإشعارات</span>
+        </a>
+        <a class="nav-item" href="#">
+          <i class="ti ti-settings" aria-hidden="true"></i>
+          <span id="navSettings">الإعدادات</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="plan-card">
+          <div class="plan-card-icon"><i class="ti ti-crown" aria-hidden="true"></i></div>
+          <div class="plan-card-text">
+            <div class="plan-card-title" id="planTitle">خطة Pro</div>
+            <div class="plan-card-desc" id="planDesc">3 فروع من 5</div>
+          </div>
+        </div>
+        <div class="user-card">
+          <div class="user-avatar">أس</div>
+          <div class="user-info">
+            <div class="user-name">د. أحمد السيد</div>
+            <div class="user-role" id="userRole">مالك العيادة</div>
+          </div>
+          <i class="ti ti-dots-vertical user-menu-icon" aria-hidden="true"></i>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== Main area ===== -->
+    <div class="main-area">
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="menu">
+          <i class="ti ti-menu-2" aria-hidden="true"></i>
+        </button>
+
+        <div class="topbar-search">
+          <i class="ti ti-search" aria-hidden="true"></i>
+          <input type="text" id="topbarSearchInput" placeholder="ابحث عن مريض، موعد، فاتورة...">
+        </div>
+
+        <div class="topbar-actions">
+          <div class="branch-selector">
+            <i class="ti ti-building-hospital" aria-hidden="true"></i>
+            <span id="branchSelectorText">الفرع الرئيسي</span>
+            <i class="ti ti-chevron-down" aria-hidden="true"></i>
+          </div>
+
+          <button class="icon-btn" aria-label="notifications">
+            <i class="ti ti-bell" aria-hidden="true"></i>
+            <span class="notif-dot"></span>
+          </button>
+
+          <div class="lang-toggle">
+            <button class="lang-btn active" id="btnAr" onclick="setLang('ar')">عربي</button>
+            <button class="lang-btn" id="btnEn" onclick="setLang('en')">EN</button>
+          </div>
+
+          <div class="topbar-avatar">أس</div>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <main class="content">
+
+        <div class="page-heading">
+          <div>
+            <h1 id="pageTitle">نظرة عامة</h1>
+            <p id="pageSub">أهلاً بعودتك، إليك ملخص أداء عيادتك اليوم</p>
+          </div>
+          <button class="btn-primary btn-new-appt">
+            <i class="ti ti-plus" aria-hidden="true"></i>
+            <span id="btnNewAppt">حجز موعد جديد</span>
+          </button>
+        </div>
+
+        <!-- Stat cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon" style="background:#E1F5EE;"><i class="ti ti-calendar-event" style="color:#0F6E56;" aria-hidden="true"></i></div>
+            <div class="stat-info">
+              <div class="stat-label" id="statAppt">مواعيد اليوم</div>
+              <div class="stat-value">28</div>
+              <div class="stat-trend up"><i class="ti ti-arrow-up-right" aria-hidden="true"></i> 12%</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background:#FFF4DE;"><i class="ti ti-clock" style="color:#E0A526;" aria-hidden="true"></i></div>
+            <div class="stat-info">
+              <div class="stat-label" id="statWaiting">في الانتظار</div>
+              <div class="stat-value">6</div>
+              <div class="stat-trend neutral" id="statWaitingTrend">الآن</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background:#E8EFFF;"><i class="ti ti-user-plus" style="color:#3B5BDB;" aria-hidden="true"></i></div>
+            <div class="stat-info">
+              <div class="stat-label" id="statNewPatients">مرضى جدد</div>
+              <div class="stat-value">9</div>
+              <div class="stat-trend up"><i class="ti ti-arrow-up-right" aria-hidden="true"></i> 4%</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background:#E1F5EE;"><i class="ti ti-cash-banknote" style="color:#0F6E56;" aria-hidden="true"></i></div>
+            <div class="stat-info">
+              <div class="stat-label" id="statRevenueToday">إيراد اليوم</div>
+              <div class="stat-value">18,450 <span class="unit">ج.م</span></div>
+              <div class="stat-trend up"><i class="ti ti-arrow-up-right" aria-hidden="true"></i> 8%</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background:#E8EFFF;"><i class="ti ti-chart-line" style="color:#3B5BDB;" aria-hidden="true"></i></div>
+            <div class="stat-info">
+              <div class="stat-label" id="statRevenueMonth">إيراد الشهر</div>
+              <div class="stat-value">412K <span class="unit">ج.م</span></div>
+              <div class="stat-trend up"><i class="ti ti-arrow-up-right" aria-hidden="true"></i> 15%</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background:#FCEAE9;"><i class="ti ti-receipt-2" style="color:#D9483F;" aria-hidden="true"></i></div>
+            <div class="stat-info">
+              <div class="stat-label" id="statExpenses">المصروفات</div>
+              <div class="stat-value">86,200 <span class="unit">ج.م</span></div>
+              <div class="stat-trend down"><i class="ti ti-arrow-down-right" aria-hidden="true"></i> 3%</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background:#E1F5EE;"><i class="ti ti-trending-up" style="color:#0F6E56;" aria-hidden="true"></i></div>
+            <div class="stat-info">
+              <div class="stat-label" id="statProfit">صافي الربح</div>
+              <div class="stat-value">326K <span class="unit">ج.م</span></div>
+              <div class="stat-trend up"><i class="ti ti-arrow-up-right" aria-hidden="true"></i> 18%</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background:#FCEAE9;"><i class="ti ti-calendar-x" style="color:#D9483F;" aria-hidden="true"></i></div>
+            <div class="stat-info">
+              <div class="stat-label" id="statCancel">نسبة الإلغاء</div>
+              <div class="stat-value">4.2%</div>
+              <div class="stat-trend down"><i class="ti ti-arrow-down-right" aria-hidden="true"></i> 1.1%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two-column row: appointments table + side widgets -->
+        <div class="content-grid">
+
+          <div class="card appointments-card">
+            <div class="card-header">
+              <h2 id="apptCardTitle">مواعيد اليوم</h2>
+              <a class="card-link" id="apptCardLink" href="#">عرض الكل ←</a>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th id="thPatient">المريض</th>
+                  <th id="thDoctor">الطبيب</th>
+                  <th id="thTime">الوقت</th>
+                  <th id="thService">الخدمة</th>
+                  <th id="thStatus">الحالة</th>
+                </tr>
+              </thead>
+              <tbody id="apptTableBody">
+                <tr>
+                  <td><div class="patient-cell"><div class="patient-avatar">من</div><span>منى عبدالله</span></div></td>
+                  <td>د. كريم حسن</td>
+                  <td>10:00 ص</td>
+                  <td>كشف عام</td>
+                  <td><span class="status-badge completed" id="st1">مكتمل</span></td>
+                </tr>
+                <tr>
+                  <td><div class="patient-cell"><div class="patient-avatar">يو</div><span>يوسف طارق</span></div></td>
+                  <td>د. سارة عادل</td>
+                  <td>10:30 ص</td>
+                  <td>أسنان</td>
+                  <td><span class="status-badge waiting" id="st2">في الانتظار</span></td>
+                </tr>
+                <tr>
+                  <td><div class="patient-cell"><div class="patient-avatar">هـ</div><span>هبة محمود</span></div></td>
+                  <td>د. كريم حسن</td>
+                  <td>11:15 ص</td>
+                  <td>أشعة</td>
+                  <td><span class="status-badge waiting" id="st3">في الانتظار</span></td>
+                </tr>
+                <tr>
+                  <td><div class="patient-cell"><div class="patient-avatar">عب</div><span>عبدالرحمن سيد</span></div></td>
+                  <td>د. نهى فاروق</td>
+                  <td>12:00 م</td>
+                  <td>متابعة</td>
+                  <td><span class="status-badge cancelled" id="st4">ملغي</span></td>
+                </tr>
+                <tr>
+                  <td><div class="patient-cell"><div class="patient-avatar">سل</div><span>سلمى وائل</span></div></td>
+                  <td>د. سارة عادل</td>
+                  <td>12:30 م</td>
+                  <td>تحاليل</td>
+                  <td><span class="status-badge completed" id="st5">مكتمل</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="side-widgets">
+            <div class="card">
+              <div class="card-header">
+                <h2 id="topDoctorTitle">أفضل طبيب هذا الشهر</h2>
+              </div>
+              <div class="top-doctor">
+                <div class="top-doctor-avatar">كح</div>
+                <div>
+                  <div class="top-doctor-name">د. كريم حسن</div>
+                  <div class="top-doctor-spec" id="topDoctorSpec">أخصائي عظام</div>
+                  <div class="top-doctor-stat"><i class="ti ti-calendar-check" aria-hidden="true"></i> <span id="topDoctorApptCount">142 موعد</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 id="topServiceTitle">الخدمة الأكثر طلباً</h2>
+              </div>
+              <div class="top-service">
+                <div class="top-service-icon"><i class="ti ti-dental" aria-hidden="true"></i></div>
+                <div>
+                  <div class="top-service-name" id="topServiceName">كشف أسنان</div>
+                  <div class="top-service-stat" id="topServiceStat">68 حجز هذا الأسبوع</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 id="branchStatsTitle">إحصائيات الفروع</h2>
+              </div>
+              <div class="branch-stat-row">
+                <span>الفرع الرئيسي - المنصورة</span>
+                <div class="branch-bar"><div class="branch-bar-fill" style="width:82%;"></div></div>
+                <span class="branch-pct">82%</span>
+              </div>
+              <div class="branch-stat-row">
+                <span>فرع المعادي - القاهرة</span>
+                <div class="branch-bar"><div class="branch-bar-fill" style="width:64%;"></div></div>
+                <span class="branch-pct">64%</span>
+              </div>
+              <div class="branch-stat-row">
+                <span>فرع جدة</span>
+                <div class="branch-bar"><div class="branch-bar-fill" style="width:47%;"></div></div>
+                <span class="branch-pct">47%</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="./js/dashboard.js"></script>
+</body>
+</html>
